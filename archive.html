@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAGDIEL ¢ents — Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Caveat:wght@700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=IM+Fell+English:ital@1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blk: #080808;
+  --off: #f0ece0;
+  --warm: #c8b89a;
+  --dust: #7a6a58;
+  --teal: #5eccd8;
+  --r1: rgba(240,236,224,0.07);
+  --r2: rgba(240,236,224,0.15);
+}
+html, body {
+  background: var(--blk);
+  color: var(--off);
+  font-family: 'Space Mono', monospace;
+  overflow-x: hidden;
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 2px;
+  color: var(--off); text-decoration: none; white-space: nowrap;
+}
+.logo .cent-char {
+  background: linear-gradient(170deg, #1a4a9a, #5eccd8);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.mc-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px; height: 52px;
+  border-bottom: 1px solid var(--r2);
+  background: rgba(8,8,8,0.96);
+  backdrop-filter: blur(12px);
+}
+.mc-nav-links { display: flex; gap: 28px; list-style: none; }
+.mc-nav-links a {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--dust); text-decoration: none; transition: color 0.2s;
+}
+.mc-nav-links a:hover, .mc-nav-links a.active { color: var(--teal); }
+.mc-ticker {
+  overflow: hidden; white-space: nowrap; background: var(--blk);
+  border-bottom: 1px solid var(--r2); padding: 10px 0;
+}
+.mc-ticker-track {
+  display: inline-block;
+  font-size: 8px; letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(240,236,224,0.15);
+  animation: mc-tick 28s linear infinite;
+}
+.mc-ticker-track .tc { color: var(--teal); }
+@keyframes mc-tick {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.mc-sh {
+  font-size: 7px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--dust); padding: 13px 32px;
+  border-bottom: 1px solid var(--r1); background: var(--blk);
+  display: flex; align-items: center; gap: 14px;
+}
+.mc-sh::after { content: ''; flex: 1; height: 1px; background: var(--r1); }
+.mc-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 32px; border-top: 1px solid var(--r2); background: var(--blk);
+}
+.mc-footer-copy {
+  font-size: 7px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(240,236,224,0.1);
+}
+/* ARCHIVE SPECIFIC */
+.ar-hero {
+  margin-top: 52px;
+  display: grid; grid-template-columns: 2fr 1fr;
+  border-bottom: 1px solid var(--r2);
+  min-height: 40vh;
+}
+.ar-hero-l {
+  padding: clamp(52px,7vw,96px);
+  border-right: 1px solid var(--r2);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.ar-kicker {
+  font-size: 8px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 28px;
+}
+.ar-h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px,10vw,128px);
+  line-height: 0.88; letter-spacing: -2px;
+  color: var(--off);
+}
+.ar-h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, #2878c0, #5eccd8);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.ar-hero-meta {
+  display: flex; gap: 36px;
+  border-top: 1px solid var(--r1); padding-top: 20px;
+}
+.ar-hero-meta span {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(240,236,224,0.2);
+}
+.ar-hero-meta strong {
+  display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; color: var(--teal);
+  letter-spacing: 1px;
+}
+.ar-hero-r {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.ar-hero-r-bg {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: clamp(80px,12vw,140px); line-height: 1;
+  color: rgba(240,236,224,0.04);
+  text-align: center; padding: 32px;
+  pointer-events: none;
+}
+.ar-filters {
+  display: flex; align-items: center; gap: 0;
+  border-bottom: 1px solid var(--r2);
+  overflow-x: auto;
+}
+.ar-filter-btn {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--dust); background: none; border: none; cursor: pointer;
+  padding: 14px 24px; border-right: 1px solid var(--r1);
+  transition: all 0.2s; white-space: nowrap;
+}
+.ar-filter-btn:hover, .ar-filter-btn.active {
+  color: var(--teal); background: rgba(94,204,216,0.04);
+}
+.ar-list { border-bottom: 1px solid var(--r2); }
+.ar-row {
+  display: grid; grid-template-columns: 72px 1fr 160px 100px;
+  align-items: center; gap: 0;
+  border-bottom: 1px solid var(--r1);
+  text-decoration: none; color: inherit;
+  transition: background 0.2s;
+}
+.ar-row:last-child { border-bottom: none; }
+.ar-row:hover { background: rgba(240,236,224,0.018); }
+.ar-row:hover .ar-row-arrow { opacity: 1; transform: translateX(0); color: var(--teal); }
+.ar-row-num {
+  padding: 24px 20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; color: rgba(240,236,224,0.08);
+  border-right: 1px solid var(--r1);
+  text-align: center;
+}
+.ar-row-body { padding: 24px 28px; border-right: 1px solid var(--r1); }
+.ar-row-tag {
+  font-size: 7px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 8px;
+}
+.ar-row-title {
+  font-family: 'IM Fell English', serif; font-style: italic;
+  font-size: clamp(13px,1.3vw,16px);
+  color: var(--warm); line-height: 1.45; margin-bottom: 6px;
+}
+.ar-row-excerpt {
+  font-size: 9px; line-height: 1.8;
+  color: rgba(240,236,224,0.28); font-style: italic;
+}
+.ar-row-date {
+  padding: 24px 20px; border-right: 1px solid var(--r1);
+  font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(240,236,224,0.2); text-align: center;
+}
+.ar-row-arrow {
+  padding: 24px 20px; text-align: center;
+  font-size: 18px; color: rgba(240,236,224,0.1);
+  opacity: 0; transform: translateX(-6px); transition: all 0.2s;
+}
+.ar-featured {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--r2); min-height: 320px;
+}
+.ar-feat-item {
+  padding: clamp(36px,5vw,64px);
+  border-right: 1px solid var(--r1);
+  text-decoration: none; color: inherit;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: background 0.2s; position: relative; overflow: hidden;
+}
+.ar-feat-item:last-child { border-right: none; }
+.ar-feat-item:hover { background: rgba(240,236,224,0.018); }
+.ar-feat-item:hover .ar-feat-arrow { opacity: 1; transform: translateX(0); }
+.ar-feat-ghost {
+  position: absolute; top: 12px; right: -10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 96px; line-height: 1;
+  color: rgba(240,236,224,0.03);
+  pointer-events: none;
+}
+.ar-feat-tag {
+  font-size: 7px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 14px; position: relative; z-index: 1;
+}
+.ar-feat-title {
+  font-family: 'IM Fell English', serif; font-style: italic;
+  font-size: clamp(16px,2vw,22px);
+  color: var(--warm); line-height: 1.4; margin-bottom: 16px;
+  position: relative; z-index: 1;
+}
+.ar-feat-body {
+  font-size: 10px; line-height: 2;
+  color: rgba(240,236,224,0.3); font-style: italic;
+  position: relative; z-index: 1;
+}
+.ar-feat-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 24px; position: relative; z-index: 1;
+}
+.ar-feat-meta {
+  font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(240,236,224,0.18);
+}
+.ar-feat-arrow {
+  font-size: 18px; color: var(--teal);
+  opacity: 0; transform: translateX(-6px); transition: all 0.22s;
+}
+@media (max-width: 768px) {
+  .ar-hero, .ar-featured { grid-template-columns: 1fr; }
+  .ar-hero-l { border-right: none; border-bottom: 1px solid var(--r2); }
+  .ar-row { grid-template-columns: 48px 1fr 80px; }
+  .ar-row-date { display: none; }
+  .mc-nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="mc-nav">
+  <a href="index.html" class="logo">MAGDIEL <span class="cent-char">¢</span>ents</a>
+  <ul class="mc-nav-links">
+    <li><a href="archive.html" class="active">Archive</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="community.html">Community</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="ar-hero">
+  <div class="ar-hero-l">
+    <div>
+      <div class="ar-kicker">/// All Dispatches — Filed and Indexed</div>
+      <h1 class="ar-h1">THE<br><em>ARCHIVE</em></h1>
+    </div>
+    <div class="ar-hero-meta">
+      <div><strong>12</strong><span>Dispatches</span></div>
+      <div><strong>4</strong><span>Volumes</span></div>
+      <div><strong>1997</strong><span>Origin</span></div>
+    </div>
+  </div>
+  <div class="ar-hero-r">
+    <div class="ar-hero-r-bg">TRAP<br>GRAMMAR<br>ORDINANCE<br>METHOD</div>
+  </div>
+</div>
+
+<div class="mc-ticker" aria-hidden="true">
+  <span class="mc-ticker-track">
+    ALL DISPATCHES <span class="tc">¢</span> FILED AND INDEXED <span class="tc">¢</span> VOL. I — MICHIGAN LAKESIDE <span class="tc">¢</span> VOL. II — ORDINANCE <span class="tc">¢</span> VOL. III — FICTING <span class="tc">¢</span> VOL. IV — MARBLE <span class="tc">¢</span> LONG-FORM ONLY <span class="tc">¢</span> NO SUMMARIES <span class="tc">¢</span> &nbsp;&nbsp;
+    ALL DISPATCHES <span class="tc">¢</span> FILED AND INDEXED <span class="tc">¢</span> VOL. I — MICHIGAN LAKESIDE <span class="tc">¢</span> VOL. II — ORDINANCE <span class="tc">¢</span> VOL. III — FICTING <span class="tc">¢</span> VOL. IV — MARBLE <span class="tc">¢</span> LONG-FORM ONLY <span class="tc">¢</span> NO SUMMARIES <span class="tc">¢</span> &nbsp;&nbsp;
+  </span>
+</div>
+
+<div class="mc-sh">/// Featured Dispatches</div>
+<div class="ar-featured">
+  <a href="post.html" class="ar-feat-item">
+    <span class="ar-feat-ghost">I</span>
+    <div>
+      <div class="ar-feat-tag">/// Vol. I — Featured</div>
+      <div class="ar-feat-title">(¢/S)ents/Ense — a reading on coins, sky, and the grammar of stretched meaning</div>
+      <div class="ar-feat-body">The cent sign as syntactic unit. The name as price tag. The sky above Michigan as the only ceiling that ever made sense — and even that was borrowed from Habana.</div>
+    </div>
+    <div class="ar-feat-bottom">
+      <span class="ar-feat-meta">Po'try — Trap — Method</span>
+      <span class="ar-feat-arrow">→</span>
+    </div>
+  </a>
+  <a href="post.html" class="ar-feat-item">
+    <span class="ar-feat-ghost">II</span>
+    <div>
+      <div class="ar-feat-tag">/// Vol. I — Dispatch</div>
+      <div class="ar-feat-title">Driftwood from Habana — first movement, lakeside frequency</div>
+      <div class="ar-feat-body">What the lake receives when the island exhales. What the wood remembers after the water. What the man carries when the city finally stops arguing with him.</div>
+    </div>
+    <div class="ar-feat-bottom">
+      <span class="ar-feat-meta">Michigan — Lakeside — Drift</span>
+      <span class="ar-feat-arrow">→</span>
+    </div>
+  </a>
+</div>
+
+<div class="mc-sh">/// All Dispatches</div>
+<div class="ar-filters">
+  <button class="ar-filter-btn active">All</button>
+  <button class="ar-filter-btn">Po'try</button>
+  <button class="ar-filter-btn">Trap</button>
+  <button class="ar-filter-btn">Ordinance</button>
+  <button class="ar-filter-btn">Method</button>
+  <button class="ar-filter-btn">Marble</button>
+</div>
+<div class="ar-list">
+  <a href="post.html" class="ar-row">
+    <div class="ar-row-num">01</div>
+    <div class="ar-row-body">
+      <div class="ar-row-tag">/// Po'try — Trap — Method</div>
+      <div class="ar-row-title">(¢/S)ents/Ense — a reading on coins, sky, and the grammar of stretched meaning</div>
+      <div class="ar-row-excerpt">The cent sign as syntactic unit. The name as price tag. The sky above Michigan as the only ceiling that ever made sense.</div>
+    </div>
+    <div class="ar-row-date">Vol. I<br>Dispatch 01</div>
+    <div class="ar-row-arrow">→</div>
+  </a>
+  <a href="post.html" class="ar-row">
+    <div class="ar-row-num">02</div>
+    <div class="ar-row-body">
+      <div class="ar-row-tag">/// Michigan — Lakeside — Drift</div>
+      <div class="ar-row-title">Driftwood from Habana — first movement, lakeside frequency</div>
+      <div class="ar-row-excerpt">What the lake receives when the island exhales. What the wood remembers after the water.</div>
+    </div>
+    <div class="ar-row-date">Vol. I<br>Dispatch 02</div>
+    <div class="ar-row-arrow">→</div>
+  </a>
+  <a href="post.html" class="ar-row">
+    <div class="ar-row-num">03</div>
+    <div class="ar-row-body">
+      <div class="ar-row-tag">/// Identity — Signal</div>
+      <div class="ar-row-title">The ¢ before the name — on marks, identity, and signed streets</div>
+      <div class="ar-row-excerpt">Not a logo. A mark. The difference is the same as the difference between a signature and a contract.</div>
+    </div>
+    <div class="ar-row-date">Vol. I<br>Dispatch 03</div>
+    <div class="ar-row-arrow">→</div>
+  </a>
+  <a href="post.html" class="ar-row">
+    <div class="ar-row-num">04</div>
+    <div class="ar-row-body">
+      <div class="ar-row-tag">/// Trap — Ordinance</div>
+      <div class="ar-row-title">Fictional Ordinance No. 1 — the city has a grammar and you already know the rules</div>
+      <div class="ar-row-excerpt">Every block is a clause. Every corner is a predicate. The trap is not a trap — it's the operating language of a specific jurisdiction.</div>
+    </div>
+    <div class="ar-row-date">Vol. II<br>Dispatch 01</div>
+    <div class="ar-row-arrow">→</div>
+  </a>
+  <a href="post.html" class="ar-row">
+    <div class="ar-row-num">05</div>
+    <div class="ar-row-body">
+      <div class="ar-row-tag">/// Lover Boy — Soul Sopa</div>
+      <div class="ar-row-title">Soul Sopa Patine — the soup that changes every time you add more water</div>
+      <div class="ar-row-excerpt">The patinated soul. Changed by contact. Still the same bowl, but the broth has absorbed every surface it touched on the way here.</div>
+    </div>
+    <div class="ar-row-date">Vol. II<br>Dispatch 02</div>
+    <div class="ar-row-arrow">→</div>
+  </a>
+  <a href="post.html" class="ar-row">
+    <div class="ar-row-num">06</div>
+    <div class="ar-row-body">
+      <div class="ar-row-tag">/// Marble — Method</div>
+      <div class="ar-row-title">Marble — on playing the game with the material it was made from</div>
+      <div class="ar-row-excerpt">You play with marble. You build with marble. The question is whether the man who carved the game is the same man who plays it.</div>
+    </div>
+    <div class="ar-row-date">Vol. III<br>Dispatch 01</div>
+    <div class="ar-row-arrow">→</div>
+  </a>
+  <a href="post.html" class="ar-row">
+    <div class="ar-row-num">07</div>
+    <div class="ar-row-body">
+      <div class="ar-row-tag">/// Chosen Man — Suicidal Tendencies</div>
+      <div class="ar-row-title">Both At Once — the inventory of a man who contains contradictions as a feature</div>
+      <div class="ar-row-excerpt">Chosen Man. Suicidal Tendencies. Not a before and after. A simultaneous condition. The complete list.</div>
+    </div>
+    <div class="ar-row-date">Vol. III<br>Dispatch 02</div>
+    <div class="ar-row-arrow">→</div>
+  </a>
+  <a href="post.html" class="ar-row">
+    <div class="ar-row-num">08</div>
+    <div class="ar-row-body">
+      <div class="ar-row-tag">/// Ficting Method</div>
+      <div class="ar-row-title">Ficting — the method of making things fictional that are also completely true</div>
+      <div class="ar-row-excerpt">The act of ficting. Not fiction as distance from truth — fiction as the only method of delivery that keeps the truth intact.</div>
+    </div>
+    <div class="ar-row-date">Vol. IV<br>Dispatch 01</div>
+    <div class="ar-row-arrow">→</div>
+  </a>
+</div>
+
+<footer class="mc-footer">
+  <a href="index.html" class="logo">MAGDIEL <span class="cent-char">¢</span>ents</a>
+  <div class="mc-footer-copy">MAGDIEL ¢ents 1997 — All Dispatches Reserved</div>
+</footer>
+
+<script>
+const btns = document.querySelectorAll('.ar-filter-btn');
+btns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    btns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

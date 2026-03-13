@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAGDIEL ¢ents — Community</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Caveat:wght@700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=IM+Fell+English:ital@1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blk: #080808;
+  --off: #f0ece0;
+  --warm: #c8b89a;
+  --dust: #7a6a58;
+  --teal: #5eccd8;
+  --r1: rgba(240,236,224,0.07);
+  --r2: rgba(240,236,224,0.15);
+}
+html, body {
+  background: var(--blk);
+  color: var(--off);
+  font-family: 'Space Mono', monospace;
+  overflow-x: hidden;
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 2px;
+  color: var(--off); text-decoration: none; white-space: nowrap;
+}
+.logo .cent-char {
+  background: linear-gradient(170deg, #1a4a9a, #5eccd8);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.mc-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 32px; height: 52px;
+  border-bottom: 1px solid var(--r2);
+  background: rgba(8,8,8,0.96);
+  backdrop-filter: blur(12px);
+}
+.mc-nav-links { display: flex; gap: 28px; list-style: none; }
+.mc-nav-links a {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--dust); text-decoration: none; transition: color 0.2s;
+}
+.mc-nav-links a:hover, .mc-nav-links a.active { color: var(--teal); }
+.mc-ticker {
+  overflow: hidden; white-space: nowrap; background: var(--blk);
+  border-bottom: 1px solid var(--r2); padding: 10px 0;
+}
+.mc-ticker-track {
+  display: inline-block;
+  font-size: 8px; letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(240,236,224,0.15);
+  animation: mc-tick 28s linear infinite;
+}
+.mc-ticker-track .tc { color: var(--teal); }
+@keyframes mc-tick {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.mc-sh {
+  font-size: 7px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--dust); padding: 13px 32px;
+  border-bottom: 1px solid var(--r1); background: var(--blk);
+  display: flex; align-items: center; gap: 14px;
+}
+.mc-sh::after { content: ''; flex: 1; height: 1px; background: var(--r1); }
+.mc-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 32px; border-top: 1px solid var(--r2); background: var(--blk);
+}
+.mc-footer-copy {
+  font-size: 7px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(240,236,224,0.1);
+}
+/* COMMUNITY SPECIFIC */
+.cm-hero {
+  margin-top: 52px;
+  display: grid; grid-template-columns: 2fr 1fr;
+  border-bottom: 1px solid var(--r2);
+  min-height: 44vh;
+}
+.cm-hero-l {
+  padding: clamp(52px,7vw,96px);
+  border-right: 1px solid var(--r2);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.cm-kicker {
+  font-size: 8px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 28px;
+}
+.cm-h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(58px,9vw,116px);
+  line-height: 0.88; letter-spacing: -2px; color: var(--off);
+}
+.cm-h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, #2878c0, #5eccd8);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.cm-hero-sub {
+  font-size: 12px; line-height: 2;
+  color: rgba(240,236,224,0.38); font-style: italic; max-width: 500px;
+}
+.cm-hero-stats {
+  display: flex; gap: 36px;
+  border-top: 1px solid var(--r1); padding-top: 20px;
+}
+.cm-hero-stats span {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(240,236,224,0.2);
+}
+.cm-hero-stats strong {
+  display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; color: var(--teal); letter-spacing: 1px;
+}
+.cm-hero-r {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.cm-hero-r-bg {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: clamp(64px,10vw,120px); line-height: 1.3;
+  color: rgba(240,236,224,0.03); text-align: center; padding: 24px;
+  pointer-events: none;
+}
+.cm-tabs {
+  display: flex; align-items: center; gap: 0;
+  border-bottom: 1px solid var(--r2);
+}
+.cm-tab {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--dust); background: none; border: none; cursor: pointer;
+  padding: 14px 28px; border-right: 1px solid var(--r1);
+  transition: all 0.2s;
+}
+.cm-tab:hover, .cm-tab.active {
+  color: var(--teal); background: rgba(94,204,216,0.04);
+}
+.cm-tab-panel { display: none; }
+.cm-tab-panel.active { display: block; }
+/* THREADS */
+.cm-threads { border-bottom: 1px solid var(--r2); }
+.cm-thread {
+  border-bottom: 1px solid var(--r1); transition: background 0.2s;
+}
+.cm-thread:last-child { border-bottom: none; }
+.cm-thread-head {
+  display: grid; grid-template-columns: 56px 1fr auto;
+  align-items: start; padding: 24px 28px; cursor: pointer; gap: 20px;
+}
+.cm-thread-head:hover { background: rgba(240,236,224,0.018); }
+.cm-thread-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px; color: rgba(240,236,224,0.06); line-height: 1;
+}
+.cm-thread-tag {
+  font-size: 7px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 6px;
+}
+.cm-thread-title {
+  font-family: 'IM Fell English', serif; font-style: italic;
+  font-size: clamp(13px,1.3vw,16px); color: var(--warm); line-height: 1.45;
+  margin-bottom: 8px;
+}
+.cm-thread-preview {
+  font-size: 9px; line-height: 1.9; color: rgba(240,236,224,0.28); font-style: italic;
+}
+.cm-thread-meta {
+  font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(240,236,224,0.18); text-align: right; white-space: nowrap;
+}
+.cm-thread-meta strong { display: block; color: var(--teal); font-size: 16px; }
+.cm-thread-replies {
+  display: none; border-top: 1px solid var(--r1);
+  background: rgba(240,236,224,0.012);
+}
+.cm-thread.open .cm-thread-replies { display: block; }
+.cm-reply {
+  padding: 20px 28px 20px calc(56px + 28px + 20px);
+  border-bottom: 1px solid rgba(240,236,224,0.04);
+}
+.cm-reply:last-child { border-bottom: none; }
+.cm-reply-author {
+  font-size: 7px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 8px;
+}
+.cm-reply-body {
+  font-size: 11px; line-height: 1.9;
+  color: rgba(240,236,224,0.5); font-style: italic;
+}
+.cm-reply-input-wrap {
+  padding: 16px 28px 16px calc(56px + 28px + 20px);
+  border-top: 1px solid rgba(240,236,224,0.04);
+  display: flex; gap: 12px; align-items: center;
+}
+.cm-reply-input {
+  flex: 1; background: transparent; border: none;
+  border-bottom: 1px solid var(--r2);
+  color: var(--off); font-family: 'Space Mono', monospace;
+  font-size: 11px; padding: 8px 0; outline: none;
+  transition: border-color 0.2s;
+}
+.cm-reply-input:focus { border-bottom-color: var(--teal); }
+.cm-reply-input::placeholder { color: rgba(240,236,224,0.2); }
+.cm-reply-btn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px; letter-spacing: 1px;
+  color: var(--blk); background: var(--teal);
+  border: none; padding: 8px 18px; cursor: pointer; transition: background 0.2s;
+}
+.cm-reply-btn:hover { background: #7adde6; }
+/* LEADERBOARD */
+.cm-board { border-bottom: 1px solid var(--r2); }
+.cm-board-row {
+  display: grid; grid-template-columns: 64px 1fr 120px 120px;
+  align-items: center; border-bottom: 1px solid var(--r1); padding: 0;
+  transition: background 0.2s;
+}
+.cm-board-row:last-child { border-bottom: none; }
+.cm-board-row:hover { background: rgba(240,236,224,0.018); }
+.cm-board-rank {
+  padding: 20px; text-align: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px; color: rgba(240,236,224,0.06);
+  border-right: 1px solid var(--r1);
+}
+.cm-board-rank.top { color: var(--teal); }
+.cm-board-name { padding: 20px 24px; border-right: 1px solid var(--r1); }
+.cm-board-handle {
+  font-size: 7px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 4px;
+}
+.cm-board-bio {
+  font-size: 9px; line-height: 1.8; color: rgba(240,236,224,0.35); font-style: italic;
+}
+.cm-board-dispatches {
+  padding: 20px; border-right: 1px solid var(--r1); text-align: center;
+}
+.cm-board-dispatches strong {
+  display: block; font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; color: var(--warm);
+}
+.cm-board-dispatches span {
+  font-size: 7px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(240,236,224,0.2);
+}
+.cm-board-pts { padding: 20px; text-align: center; }
+.cm-board-pts strong {
+  display: block; font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; color: var(--teal);
+}
+.cm-board-pts span {
+  font-size: 7px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(240,236,224,0.2);
+}
+/* NEW THREAD */
+.cm-new-thread {
+  padding: clamp(44px,6vw,72px);
+  border-bottom: 1px solid var(--r2);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 52px;
+}
+.cm-nt-label {
+  font-size: 7px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 24px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--r1);
+}
+.cm-nt-head {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(32px,4vw,52px);
+  line-height: 0.92; color: var(--off); margin-bottom: 20px;
+}
+.cm-nt-sub {
+  font-size: 10px; line-height: 2; color: rgba(240,236,224,0.3); font-style: italic;
+}
+.cm-form { display: flex; flex-direction: column; gap: 20px; }
+.cm-field { display: flex; flex-direction: column; gap: 6px; }
+.cm-label {
+  font-size: 7px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--dust);
+}
+.cm-input, .cm-textarea {
+  background: transparent; border: none;
+  border-bottom: 1px solid var(--r2);
+  color: var(--off); font-family: 'Space Mono', monospace;
+  font-size: 12px; padding: 12px 0; outline: none; width: 100%;
+  transition: border-color 0.2s;
+}
+.cm-input:focus, .cm-textarea:focus { border-bottom-color: var(--teal); }
+.cm-input::placeholder, .cm-textarea::placeholder { color: rgba(240,236,224,0.2); }
+.cm-textarea { resize: none; height: 100px; }
+.cm-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px;
+  color: var(--blk); background: var(--teal);
+  border: none; padding: 14px 32px; cursor: pointer;
+  transition: all 0.2s; width: fit-content;
+}
+.cm-btn:hover { background: #7adde6; gap: 16px; }
+@media (max-width: 768px) {
+  .cm-hero, .cm-new-thread { grid-template-columns: 1fr; }
+  .cm-hero-l { border-right: none; border-bottom: 1px solid var(--r2); }
+  .cm-board-row { grid-template-columns: 48px 1fr 80px; }
+  .cm-board-dispatches { display: none; }
+  .mc-nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="mc-nav">
+  <a href="index.html" class="logo">MAGDIEL <span class="cent-char">¢</span>ents</a>
+  <ul class="mc-nav-links">
+    <li><a href="archive.html">Archive</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="community.html" class="active">Community</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="cm-hero">
+  <div class="cm-hero-l">
+    <div>
+      <div class="cm-kicker">/// Readers, Annotators, Dispatchers</div>
+      <h1 class="cm-h1">THE<br><em>SIGNAL</em><br>NETWORK</h1>
+      <p class="cm-hero-sub">The community that forms around the frequency. Annotators, readers, dispatchers — everyone who encountered the ¢ and had something to add to it.</p>
+    </div>
+    <div class="cm-hero-stats">
+      <div><strong>47</strong><span>Threads</span></div>
+      <div><strong>312</strong><span>Replies</span></div>
+      <div><strong>28</strong><span>Members</span></div>
+    </div>
+  </div>
+  <div class="cm-hero-r">
+    <div class="cm-hero-r-bg">TRAP<br>GRAMMAR<br>METHOD<br>SIGNAL<br>FREQUENCY</div>
+  </div>
+</div>
+
+<div class="mc-ticker" aria-hidden="true">
+  <span class="mc-ticker-track">
+    SIGNAL NETWORK <span class="tc">¢</span> ANNOTATORS <span class="tc">¢</span> DISPATCHERS <span class="tc">¢</span> THE FREQUENCY IS LIVE <span class="tc">¢</span> TRAP IS A GRAMMAR <span class="tc">¢</span> EVERYONE WHO ENCOUNTERS THE ¢ HAS SOMETHING TO ADD <span class="tc">¢</span> &nbsp;&nbsp;
+    SIGNAL NETWORK <span class="tc">¢</span> ANNOTATORS <span class="tc">¢</span> DISPATCHERS <span class="tc">¢</span> THE FREQUENCY IS LIVE <span class="tc">¢</span> TRAP IS A GRAMMAR <span class="tc">¢</span> EVERYONE WHO ENCOUNTERS THE ¢ HAS SOMETHING TO ADD <span class="tc">¢</span> &nbsp;&nbsp;
+  </span>
+</div>
+
+<div class="cm-tabs">
+  <button class="cm-tab active" onclick="switchTab('threads')">/// Forum Threads</button>
+  <button class="cm-tab" onclick="switchTab('board')">/// Signal Board</button>
+  <button class="cm-tab" onclick="switchTab('start')">/// Start a Thread</button>
+</div>
+
+<!-- THREADS -->
+<div class="cm-tab-panel active" id="tab-threads">
+  <div class="cm-threads">
+
+    <div class="cm-thread" id="thread-1">
+      <div class="cm-thread-head" onclick="toggleThread('thread-1')">
+        <div class="cm-thread-num">01</div>
+        <div>
+          <div class="cm-thread-tag">/// On the ¢ — Identity — Signal</div>
+          <div class="cm-thread-title">The cent sign as self-applied mark — is this reclamation or reproduction of the system's logic?</div>
+          <div class="cm-thread-preview">When the system marks you with a price, using that same mark on yourself — is it subversion or is it surrender in different clothes?</div>
+        </div>
+        <div class="cm-thread-meta"><strong>14</strong>Replies</div>
+      </div>
+      <div class="cm-thread-replies">
+        <div class="cm-reply">
+          <div class="cm-reply-author">/// LakesideReader</div>
+          <div class="cm-reply-body">The distinction is who controls the marking. The system marks from outside — assigns the price without consent. Self-marking is the act of taking that notation and turning it into authorship. The ¢ in MAGDIEL ¢ents is not a receipt. It's a signature.</div>
+        </div>
+        <div class="cm-reply">
+          <div class="cm-reply-author">/// OrdinanceScribe</div>
+          <div class="cm-reply-body">But the question is whether you can ever escape the notation's original meaning. The dollar sign doesn't stop meaning money just because a poet uses it. The ¢ carries its ledger history everywhere it goes. That's not a flaw — that's the point. The weight is the content.</div>
+        </div>
+        <div class="cm-reply">
+          <div class="cm-reply-author">/// HabanaFrequency</div>
+          <div class="cm-reply-body">It's both. That's the ficting method. Make it fictional so the truth can travel. The ¢ is both the wound and the treatment. The ordinance is both the law and the violation. The dispatch is both the evidence and the argument.</div>
+        </div>
+        <div class="cm-reply-input-wrap">
+          <input class="cm-reply-input" type="text" placeholder="Add to the dispatch..." id="reply-1">
+          <button class="cm-reply-btn" onclick="addReply('thread-1','reply-1')">File →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cm-thread" id="thread-2">
+      <div class="cm-thread-head" onclick="toggleThread('thread-2')">
+        <div class="cm-thread-num">02</div>
+        <div>
+          <div class="cm-thread-tag">/// Michigan Lakeside — Geography</div>
+          <div class="cm-thread-title">What the lake teaches that the island doesn't — on patience as a grammatical condition</div>
+          <div class="cm-thread-preview">The dispatch says the lake teaches patience the way long sentences teach breath. What does the island teach that doesn't translate to lakeside?</div>
+        </div>
+        <div class="cm-thread-meta"><strong>9</strong>Replies</div>
+      </div>
+      <div class="cm-thread-replies">
+        <div class="cm-reply">
+          <div class="cm-reply-author">/// DriftwoodCipher</div>
+          <div class="cm-reply-body">The island teaches urgency. The present tense that doesn't wait for you. The lake teaches the conditional — what might be on the other shore, what could be, what almost was. Habana writes in indicative. Michigan writes in subjunctive.</div>
+        </div>
+        <div class="cm-reply-input-wrap">
+          <input class="cm-reply-input" type="text" placeholder="Add to the dispatch..." id="reply-2">
+          <button class="cm-reply-btn" onclick="addReply('thread-2','reply-2')">File →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cm-thread" id="thread-3">
+      <div class="cm-thread-head" onclick="toggleThread('thread-3')">
+        <div class="cm-thread-num">03</div>
+        <div>
+          <div class="cm-thread-tag">/// Ficting Method — Truth</div>
+          <div class="cm-thread-title">The ambulance of fiction — does truth arrive faster when it's riding inside a story?</div>
+          <div class="cm-thread-preview">The dispatch uses the ambulance metaphor: the reader opens the door before they know what's inside. But does fiction slow truth down in some cases?</div>
+        </div>
+        <div class="cm-thread-meta"><strong>21</strong>Replies</div>
+      </div>
+      <div class="cm-thread-replies">
+        <div class="cm-reply">
+          <div class="cm-reply-author">/// TrapGrammar</div>
+          <div class="cm-reply-body">Fiction speeds truth when the reader's defense against truth is higher than their defense against story. The ambulance doesn't use lights for speed — it uses them to get through the gates that are closed to regular traffic. Fiction is the lights.</div>
+        </div>
+        <div class="cm-reply-input-wrap">
+          <input class="cm-reply-input" type="text" placeholder="Add to the dispatch..." id="reply-3">
+          <button class="cm-reply-btn" onclick="addReply('thread-3','reply-3')">File →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cm-thread" id="thread-4">
+      <div class="cm-thread-head" onclick="toggleThread('thread-4')">
+        <div class="cm-thread-num">04</div>
+        <div>
+          <div class="cm-thread-tag">/// Trap — Governing System</div>
+          <div class="cm-thread-title">Trap as governing logic vs. trap as genre — why does the distinction matter outside the writing?</div>
+          <div class="cm-thread-preview">If trap is a governing logic you're already subject to — not a genre you choose — what are the practical stakes of misidentifying it as genre?</div>
+        </div>
+        <div class="cm-thread-meta"><strong>17</strong>Replies</div>
+      </div>
+      <div class="cm-thread-replies">
+        <div class="cm-reply">
+          <div class="cm-reply-author">/// MarbleScribe</div>
+          <div class="cm-reply-body">If you treat trap as genre you can opt out. You can say "I don't listen to that." But if it's a governing logic you can't opt out — you're already inside the jurisdiction. The misidentification lets people pretend they're outside the system they're benefiting from or being harmed by.</div>
+        </div>
+        <div class="cm-reply-input-wrap">
+          <input class="cm-reply-input" type="text" placeholder="Add to the dispatch..." id="reply-4">
+          <button class="cm-reply-btn" onclick="addReply('thread-4','reply-4')">File →</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SIGNAL BOARD -->
+<div class="cm-tab-panel" id="tab-board">
+  <div class="mc-sh">/// Top Annotators — ¢ Points Ranking</div>
+  <div class="cm-board">
+    <div class="cm-board-row">
+      <div class="cm-board-rank top">1</div>
+      <div class="cm-board-name">
+        <div class="cm-board-handle">/// LakesideReader</div>
+        <div class="cm-board-bio">Michigan-based. Reads slow. Annotates everything. Has strong opinions about the subjunctive.</div>
+      </div>
+      <div class="cm-board-dispatches"><strong>47</strong><span>Replies</span></div>
+      <div class="cm-board-pts"><strong>¢ 312</strong><span>Points</span></div>
+    </div>
+    <div class="cm-board-row">
+      <div class="cm-board-rank top">2</div>
+      <div class="cm-board-name">
+        <div class="cm-board-handle">/// TrapGrammar</div>
+        <div class="cm-board-bio">Comes for the ordinances, stays for the method. Studies governing systems as a hobby.</div>
+      </div>
+      <div class="cm-board-dispatches"><strong>38</strong><span>Replies</span></div>
+      <div class="cm-board-pts"><strong>¢ 247</strong><span>Points</span></div>
+    </div>
+    <div class="cm-board-row">
+      <div class="cm-board-rank top">3</div>
+      <div class="cm-board-name">
+        <div class="cm-board-handle">/// HabanaFrequency</div>
+        <div class="cm-board-bio">Island grammar. Always writing in present tense. Disagrees with Michigan about patience.</div>
+      </div>
+      <div class="cm-board-dispatches"><strong>29</strong><span>Replies</span></div>
+      <div class="cm-board-pts"><strong>¢ 198</strong><span>Points</span></div>
+    </div>
+    <div class="cm-board-row">
+      <div class="cm-board-rank">4</div>
+      <div class="cm-board-name">
+        <div class="cm-board-handle">/// OrdinanceScribe</div>
+        <div class="cm-board-bio">Believes the weight is the content. Files every annotation like a legal document.</div>
+      </div>
+      <div class="cm-board-dispatches"><strong>22</strong><span>Replies</span></div>
+      <div class="cm-board-pts"><strong>¢ 154</strong><span>Points</span></div>
+    </div>
+    <div class="cm-board-row">
+      <div class="cm-board-rank">5</div>
+      <div class="cm-board-name">
+        <div class="cm-board-handle">/// DriftwoodCipher</div>
+        <div class="cm-board-bio">Studies what things remember after the water. Obsessed with the indicative vs. subjunctive split.</div>
+      </div>
+      <div class="cm-board-dispatches"><strong>18</strong><span>Replies</span></div>
+      <div class="cm-board-pts"><strong>¢ 121</strong><span>Points</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- START A THREAD -->
+<div class="cm-tab-panel" id="tab-start">
+  <div class="cm-new-thread">
+    <div>
+      <div class="cm-nt-label">/// File a New Thread</div>
+      <div class="cm-nt-head">ADD TO<br>THE<br>DISPATCH</div>
+      <p class="cm-nt-sub">A thread is a dispatch. File it like an ordinance. Say what you have to say about the ¢, the method, the grammar — or anything else the work brought up in you. Long-form preferred. No summaries.</p>
+    </div>
+    <div>
+      <form class="cm-form" onsubmit="submitThread(event)">
+        <div class="cm-field">
+          <label class="cm-label">/// Your Handle</label>
+          <input class="cm-input" type="text" placeholder="How you'll be known in the signal" id="nt-handle">
+        </div>
+        <div class="cm-field">
+          <label class="cm-label">/// Thread Title</label>
+          <input class="cm-input" type="text" placeholder="State the question or claim" id="nt-title">
+        </div>
+        <div class="cm-field">
+          <label class="cm-label">/// Dispatch</label>
+          <textarea class="cm-textarea" placeholder="Long-form only. Say the full thing." id="nt-body"></textarea>
+        </div>
+        <button type="submit" class="cm-btn">File Dispatch →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="mc-footer">
+  <a href="index.html" class="logo">MAGDIEL <span class="cent-char">¢</span>ents</a>
+  <div class="mc-footer-copy">MAGDIEL ¢ents 1997 — All Dispatches Reserved</div>
+</footer>
+
+<script>
+function switchTab(tab) {
+  document.querySelectorAll('.cm-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.cm-tab-panel').forEach(p => p.classList.remove('active'));
+  const panels = { threads: 'tab-threads', board: 'tab-board', start: 'tab-start' };
+  document.getElementById(panels[tab]).classList.add('active');
+  event.target.classList.add('active');
+}
+function toggleThread(id) {
+  const t = document.getElementById(id);
+  t.classList.toggle('open');
+}
+function addReply(threadId, inputId) {
+  const input = document.getElementById(inputId);
+  const val = input.value.trim();
+  if (!val) return;
+  const repliesWrap = document.getElementById(threadId).querySelector('.cm-thread-replies');
+  const inputWrap = repliesWrap.querySelector('.cm-reply-input-wrap');
+  const reply = document.createElement('div');
+  reply.className = 'cm-reply';
+  reply.innerHTML = `<div class="cm-reply-author">/// You</div><div class="cm-reply-body">${val}</div>`;
+  repliesWrap.insertBefore(reply, inputWrap);
+  input.value = '';
+}
+function submitThread(e) {
+  e.preventDefault();
+  const handle = document.getElementById('nt-handle').value.trim();
+  const title = document.getElementById('nt-title').value.trim();
+  const body = document.getElementById('nt-body').value.trim();
+  if (!handle || !title || !body) return;
+  alert('Dispatch filed. ¢');
+  document.getElementById('nt-handle').value = '';
+  document.getElementById('nt-title').value = '';
+  document.getElementById('nt-body').value = '';
+}
+</script>
+</body>
+</html>
